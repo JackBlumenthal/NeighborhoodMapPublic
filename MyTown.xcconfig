@@ -1,0 +1,19 @@
+// Making your own copy of this map? These four lines are all you need to change.
+
+// The name under the app's icon.
+APP_NAME = NeighborhoodMap
+
+// Where your map is centered: a zip code, or a town and zip code.
+// This file is public on GitHub, so keep a street address out of it.
+// To use your street address, see "Keep your address private" in README.md.
+MAP_HOME = 62704
+
+// How many miles around home the map covers. Use 0 for no limit.
+MAP_RADIUS_MILES = 4
+
+// A name for your app that nobody else uses, such as com.yourname.townmap.
+// The one below is only an example. Apple needs one of your own.
+APP_ID = com.example.neighborhoodmap
+
+// Anything set in this optional file wins. Git ignores it, so it stays on your Mac.
+#include? "MyTown.private.xcconfig"

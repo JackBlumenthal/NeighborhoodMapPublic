@@ -1,0 +1,55 @@
+name: Test build
+
+# Builds the app on a GitHub Mac to catch errors. It doesn't sign or install anything.
+# It runs when the app's code changes, or from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "NeighborhoodMap/**"
+      - "NeighborhoodMap.xcodeproj/**"
+      - "MyTown.xcconfig"
+      - "Support/**"
+      - "Tests/**"
+      - ".github/workflows/build.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check how often the app asks for news
+        run: |
+          swiftc -swift-version 5 -parse-as-library -module-name NeighborhoodMap \
+            NeighborhoodMap/Core/*.swift Tests/SyncPace.swift -o "$RUNNER_TEMP/syncpace"
+          "$RUNNER_TEMP/syncpace"
+      - name: Check that households keep everyone's map safe
+        run: |
+          swiftc -swift-version 5 -parse-as-library -module-name NeighborhoodMap \
+            NeighborhoodMap/Core/*.swift Tests/Household.swift -o "$RUNNER_TEMP/household"
+          "$RUNNER_TEMP/household"
+      - name: Check the town settings
+        run: |
+          swiftc -swift-version 5 -parse-as-library -module-name NeighborhoodMap \
+            NeighborhoodMap/Core/Town.swift Tests/TownSettings.swift -o "$RUNNER_TEMP/town"
+          "$RUNNER_TEMP/town"
+      - name: Build for an iPhone, without signing
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          for kind in Debug Release; do
+            xcodebuild -project NeighborhoodMap.xcodeproj -target NeighborhoodMap -configuration $kind \
+              -sdk iphoneos ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build >> build.log 2>&1 || status=$?
+          done
+          grep -E "(error|warning):" build.log | sort -u || true
+          tail -n 15 build.log
+          exit ${status:-0}

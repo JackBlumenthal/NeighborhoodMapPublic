@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CKSharingSupported</key>
+	<true/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>MapHome</key>
+	<string>$(MAP_HOME)</string>
+	<key>MapRadiusMiles</key>
+	<string>$(MAP_RADIUS_MILES)</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Keeps neighbors' birthdays in a calendar of their own, and notices if you move one. Only if you turn it on.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Keeps neighbors' names, phone numbers and birthdays the same in Contacts and on your map. Only if you turn it on.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+</dict>
+</plist>
